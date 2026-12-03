@@ -44,18 +44,52 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: auto-update baseball data"
           git push
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      # アップロード中に GitHub 側との通信が切れて落ちることがある（ECONNRESET）。
+      # 間隔を空けて2回までやり直す。途中まで作られた公開用ファイルと
+      # 名前がぶつからないよう、やり直しは別の名前で上げる。
+      - name: Upload site
+        id: upload
+        continue-on-error: true
+        uses: actions/upload-pages-artifact@v3
         with:
+          path: site
+      - name: Wait before upload retry 1
+        if: steps.upload.outcome == 'failure'
+        run: sleep 30
+      - name: Upload site (retry 1)
+        id: upload_retry1
+        if: steps.upload.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-retry1
+          path: site
+      - name: Wait before upload retry 2
+        if: steps.upload_retry1.outcome == 'failure'
+        run: sleep 90
+      - name: Upload site (retry 2)
+        id: upload_retry2
+        if: steps.upload_retry1.outcome == 'failure'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-retry2
           path: site
       # アップロード直後は公開用ファイルが一覧にまだ出ないことがあり、
       # その瞬間に当たるとデプロイが「No artifacts named github-pages」で落ちる。
       # 少し待ってからデプロイし、落ちたら間隔を空けて2回までやり直す。
       - name: Wait for the uploaded artifact to be listed
-        run: sleep 15
+        id: artifact
+        env:
+          NAME: ${{ steps.upload.outcome == 'success' && 'github-pages' || steps.upload_retry1.outcome == 'success' && 'github-pages-retry1' || 'github-pages-retry2' }}
+        run: |
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          sleep 15
       - name: Deploy to GitHub Pages
         id: deployment
         continue-on-error: true
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ steps.artifact.outputs.name }}
       - name: Wait before retry 1
         if: steps.deployment.outcome == 'failure'
         run: sleep 45
@@ -64,6 +98,8 @@ jobs:
         if: steps.deployment.outcome == 'failure'
         continue-on-error: true
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ steps.artifact.outputs.name }}
       - name: Wait before retry 2
         if: steps.deployment_retry1.outcome == 'failure'
         run: sleep 120
@@ -71,3 +107,5 @@ jobs:
         id: deployment_retry2
         if: steps.deployment_retry1.outcome == 'failure'
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ steps.artifact.outputs.name }}
