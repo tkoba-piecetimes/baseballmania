@@ -15,6 +15,7 @@
     {"date": "2026-12-06" | None,          # 日付未定は None
      "home": 〈ホームのslug〉, "away": 〈アウェーのslug〉,
      "home_score": int | None, "away_score": int | None,
+     "winner": 〈勝者のslug〉 | None,        # 任意。同点でもタイブレークで決着したカードの印にだけ使う（無ければ同点は △）
      "status": "played" | "scheduled" | "void",
      "url": str | None,                    # 試合ページ。無ければ None（リンクにしない）
      "label": str | None}                  # void（中止・不戦勝など）のとき、マスに出す文字
@@ -105,7 +106,10 @@ def _cell(row, col, matches):
         if m["status"] == "played":
             mine, theirs = ((m["home_score"], m["away_score"]) if m["home"] == row["slug"]
                             else (m["away_score"], m["home_score"]))
-            text = f"{_mark(mine, theirs)} {_score(mine, theirs)}"
+            mark = _mark(mine, theirs)
+            if mine == theirs and m.get("winner"):   # 任意: 同点でもタイブレークで決着したカード（アメフト）は勝者で印を付ける
+                mark = "○" if m["winner"] == row["slug"] else "●"
+            text = f"{mark} {_score(mine, theirs)}"
         elif m["status"] == "scheduled":
             text = md(m.get("date"))
         else:
