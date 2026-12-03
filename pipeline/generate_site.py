@@ -738,6 +738,14 @@ _MEDIA_PR_BAND = ("取材してほしい部活を募集中", "あなたの部活
                    MEDIA_CONTACT_URL, "cv_media_pr_click")
 
 
+# 部員（選手・マネージャー・スタッフ）が読む記事の分類。cta: sponsor の記事でも、
+# 応援者向けの帯ではなく学生向けのガクチカ資料の帯を出す（frontmatter は変えず分類で決める）。
+PLAYER_CATEGORIES = frozenset({"部員向けガイド", "練習・トレーニング", "練習・コンディション", "練習・分析", "練習・道具", "怪我と予防", "栄養・食事"})
+_GAKUCHIKA_PLAYER_BAND = (f"{SPORT_NAME}部のガクチカ、テンプレ＆例文集を受け取る",
+                          "部員の方へ。書き方テンプレ＆例文集（無料PDF）。入力は1分、送信後その場でダウンロードできます。",
+                          GAKUCHIKA_URL, "cv_gakuchika_click")
+
+
 _CTA_BAND_POSITIONS = {"shukatsu": "cta_band_gakuchika", "career": "cta_band_career",
                        "listing": "cta_band_listing", "sponsor": "cta_band_sponsor"}
 
@@ -753,11 +761,12 @@ def _cta_band_section(info, position, *, outline=False, sub_cls=False):
             + _gtag_onclick(event, position) + '>詳しく見る →</a></section>')
 
 
-def cta_band(cta_value):
+def cta_band(cta_value, category=None):
     """記事frontmatterの cta: フィールドに応じた記事末尾CTA帯（none/未指定は非表示）。
 
     木場さん決定2026-09-09 B: 部活記事（自動生成・cta: sponsor）はプラットフォーム（協賛）
     または取材の導線のみにする（学生向け就活相談の副帯は削除し、取材募集の副帯に置き換え）。
+    分類が PLAYER_CATEGORIES（部員が読む記事）の cta: sponsor は、協賛の帯の代わりにガクチカ資料の帯を出す。
     cta: shukatsu の記事は主帯が競技別ガクチカ資料DLになる（CTA_BANDS参照）。
     計測の position は「cta_band_<種類>」で帯ごとに分ける。
     """
@@ -765,7 +774,10 @@ def cta_band(cta_value):
     info = CTA_BANDS.get(value)
     if not info:
         return ""
-    band = _cta_band_section(info, _CTA_BAND_POSITIONS[value])
+    if value == "sponsor" and category in PLAYER_CATEGORIES:
+        band = _cta_band_section(_GAKUCHIKA_PLAYER_BAND, "cta_band_gakuchika_player")
+    else:
+        band = _cta_band_section(info, _CTA_BAND_POSITIONS[value])
     if value == "sponsor":
         band += _cta_band_section(_MEDIA_PR_BAND, "cta_band_media", outline=True, sub_cls=True)
     return band
@@ -1333,7 +1345,7 @@ def build_articles(articles, meta):
         body += f'<div class="article">{art_html}</div>'
         if 'class="term"' in art_html:
             body += TERM_TIP_SCRIPT
-        body += cta_band(a.get("cta"))
+        body += cta_band(a.get("cta"), a.get("category"))
         body += shukatsu_cta_band()
         body += f'<section><h2>あわせて読む</h2><ul>{related_html}</ul></section>'
         jsonld = postprocess.article_jsonld(
