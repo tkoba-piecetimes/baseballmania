@@ -150,7 +150,8 @@ def _line(m, names, played):
         text = f'{md(m.get("date"))} {escape(h)} {_score(m["home_score"], m["away_score"])} {escape(a)}'
     else:
         text = f'{md(m.get("date"))} {escape(h)} vs {escape(a)}'
-    return f'<li>{_a(m.get("url"), text, POS_RECENT)}</li>'
+    tag = f' <span class="cat">{escape(m["tag"])}</span>' if m.get("tag") else ""   # 任意: 部・ブロック名（複数ブロックのリーグで、サイト側が付ける）
+    return f'<li>{_a(m.get("url"), text, POS_RECENT)}{tag}</li>'
 
 
 def recent_html(teams, matches, today, schedule_url, limit=3):
