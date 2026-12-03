@@ -711,16 +711,16 @@ def sponsor_block():
     管理不能になるため）。
     """
     body = '<section class="sponsor"><h2>この部活を応援する</h2>'
-    body += cta_lane("この部活・競技を応援したい方へ: ツナカレで協賛募集中の部活を探す", SPONSOR_CTA_URL, "cv_sponsor_click")
+    body += cta_lane("この部活・競技を応援したい方へ: ツナカレで協賛募集中の部活を探す", SPONSOR_CTA_URL, "cv_sponsor_click", position="sponsor_block_sponsor")
     body += cta_lane(f"{SPORT_NAME}部のガクチカ、書き方テンプレ＆例文集（無料PDF）を受け取る", GAKUCHIKA_URL,
-                      "cv_gakuchika_click")
+                      "cv_gakuchika_click", position="sponsor_block_gakuchika")
     body += cta_lane("この部の学生の方へ: 部活と両立できる就活相談（無料・メールで回答）", SHUKATSU_URL,
-                      "cv_shukatsu_click", outline=True)
+                      "cv_shukatsu_click", outline=True, position="sponsor_block_shukatsu")
     body += cta_lane("体育会学生の採用を検討中の企業の方へ: 体育会学生採用ガイド2026（無料資料）", BIZ_GUIDE_URL,
-                      "cv_guide_click", outline=True)
+                      "cv_guide_click", outline=True, position="sponsor_block_guide")
     body += cta_lane("この部の関係者の方へ: 協賛募集を無料で掲載", LISTING_LP_URL,
-                      "cv_listing_click", outline=True)
-    body += cta_lane("取材してほしい部活を募集中", MEDIA_CONTACT_URL, "cv_media_pr_click", outline=True)
+                      "cv_listing_click", outline=True, position="sponsor_block_listing")
+    body += cta_lane("取材してほしい部活を募集中", MEDIA_CONTACT_URL, "cv_media_pr_click", outline=True, position="sponsor_block_media")
     body += '</section>'
     return body
 
@@ -738,30 +738,36 @@ _MEDIA_PR_BAND = ("取材してほしい部活を募集中", "あなたの部活
                    MEDIA_CONTACT_URL, "cv_media_pr_click")
 
 
+_CTA_BAND_POSITIONS = {"shukatsu": "cta_band_gakuchika", "career": "cta_band_career",
+                       "listing": "cta_band_listing", "sponsor": "cta_band_sponsor"}
+
+
+def _cta_band_section(info, position, *, outline=False, sub_cls=False):
+    heading, sub, url, event = info
+    cls = "cta cta-outline" if outline else "cta"
+    sec = "cta-band cta-band-sub" if sub_cls else "cta-band"
+    return (f'<section class="{sec}" data-cta="{escape(event)}" data-position="{position}">'
+            '<span class="pr-tag">PR</span>'
+            f'<p class="cta-band-text"><strong>{escape(heading)}</strong><br>{escape(sub)}</p>'
+            f'<a class="{cls}" href="{escape(url)}" target="_blank" rel="noopener sponsored" '
+            + _gtag_onclick(event, position) + '>詳しく見る →</a></section>')
+
+
 def cta_band(cta_value):
     """記事frontmatterの cta: フィールドに応じた記事末尾CTA帯（none/未指定は非表示）。
 
     木場さん決定2026-09-09 B: 部活記事（自動生成・cta: sponsor）はプラットフォーム（協賛）
     または取材の導線のみにする（学生向け就活相談の副帯は削除し、取材募集の副帯に置き換え）。
     cta: shukatsu の記事は主帯が競技別ガクチカ資料DLになる（CTA_BANDS参照）。
+    計測の position は「cta_band_<種類>」で帯ごとに分ける。
     """
     value = (cta_value or "").strip()
     info = CTA_BANDS.get(value)
     if not info:
         return ""
-    heading, sub, url, event = info
-    band = (f'<section class="cta-band" data-cta="{escape(event)}" data-position="cta_band">'
-            '<span class="pr-tag">PR</span>'
-            f'<p class="cta-band-text"><strong>{escape(heading)}</strong><br>{escape(sub)}</p>'
-            f'<a class="cta" href="{escape(url)}" target="_blank" rel="noopener sponsored" '
-            + _gtag_onclick(event, "cta_band") + '>詳しく見る →</a></section>')
+    band = _cta_band_section(info, _CTA_BAND_POSITIONS[value])
     if value == "sponsor":
-        s_heading, s_sub, s_url, s_event = _MEDIA_PR_BAND
-        band += (f'<section class="cta-band cta-band-sub" data-cta="{escape(s_event)}" data-position="cta_band">'
-                 '<span class="pr-tag">PR</span>'
-                 f'<p class="cta-band-text"><strong>{escape(s_heading)}</strong><br>{escape(s_sub)}</p>'
-                 f'<a class="cta cta-outline" href="{escape(s_url)}" target="_blank" rel="noopener sponsored" '
-                 + _gtag_onclick(s_event, "cta_band") + '>詳しく見る →</a></section>')
+        band += _cta_band_section(_MEDIA_PR_BAND, "cta_band_media", outline=True, sub_cls=True)
     return band
 
 
@@ -1018,17 +1024,17 @@ def build_portal(leagues, articles, meta):
         '<h3>部活を応援する</h3>'
         '<p class="note">気になる大学野球部への協賛・応援はこちらから。</p>'
         f'<a class="cta" href="{SPONSOR_CTA_URL}" target="_blank" rel="noopener sponsored" '
-        + _gtag_onclick("cv_sponsor_click", "support_card") + '>応援できる部活を探す →</a></div>'
+        + _gtag_onclick("cv_sponsor_click", "support_card_sponsor") + '>応援できる部活を探す →</a></div>'
         '<div class="digest-card support-card"><span class="pr-tag">PR</span>'
         '<h3>協賛募集を無料で掲載</h3>'
         '<p class="note">部活の運営者の方へ。協賛募集ページを無料で開設できます。</p>'
         f'<a class="cta cta-outline" href="{LISTING_LP_URL}" target="_blank" rel="noopener sponsored" '
-        + _gtag_onclick("cv_listing_click", "support_card") + '>掲載について問い合わせる →</a></div>'
+        + _gtag_onclick("cv_listing_click", "support_card_listing") + '>掲載について問い合わせる →</a></div>'
         '<div class="digest-card support-card"><span class="pr-tag">PR</span>'
         '<h3>取材してほしい部活を募集</h3>'
         '<p class="note">あなたの部活・チームを取材してほしい方はこちらから。</p>'
         f'<a class="cta cta-outline" href="{MEDIA_CONTACT_URL}" target="_blank" rel="noopener sponsored" '
-        + _gtag_onclick("cv_media_pr_click", "support_card") + '>取材を依頼する →</a></div>'
+        + _gtag_onclick("cv_media_pr_click", "support_card_media") + '>取材を依頼する →</a></div>'
         '</div></section>'
     )
     write_page("", page(rel, "ベースボールマニア | 大学野球の試合結果・順位・データ", body, meta,
