@@ -45,5 +45,12 @@ class CtaBand(unittest.TestCase):
         self.assertIn("入力は1分。送信後、その場でダウンロードできます。", g.gakuchika_data_band("home"))
 
 
+class NewestFirst(unittest.TestCase):
+    def test_sorted_by_date_desc_stable_for_same_day(self):
+        ms = [{"id": 1, "date": "2026-10-04"}, {"id": 2, "date": "2026-11-01"},
+              {"id": 3, "date": "2026-10-04"}, {"id": 4, "date": "2026-11-15"}]
+        self.assertEqual([m["id"] for m in g.newest_first(ms)], [4, 2, 1, 3])
+
+
 if __name__ == "__main__":
     unittest.main()
