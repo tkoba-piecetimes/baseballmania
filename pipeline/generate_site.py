@@ -19,6 +19,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
+import lastmod
 import postprocess
 import related
 import standings_nav
@@ -1208,7 +1209,7 @@ def build_league(lg, articles):
     code = lg["code"]
     meta, matches, standings = lg["meta"], lg["matches"], lg["standings"]
     league_name = meta["league"]
-    today = date.today().isoformat()
+    today = related.today_jst().isoformat()
 
     # 順位表に得点・失点・得失点差を追加（連盟公式の順位・勝ち点・勝率はそのまま、
     # 集計列のみmatches.jsonから自前で付加する）
@@ -1637,7 +1638,7 @@ DASHBOARD_PATH = "dash-bm-ops"  # 非公開運用ダッシュボード（noindex
 def build_dashboard(leagues, articles, meta):
     from datetime import datetime, timedelta
     rel = "../"
-    today = date.today()
+    today = related.today_jst()
     week_ago = (today - timedelta(days=7)).isoformat()
 
     total_teams = sum(len(lg["teams"]) for lg in leagues)
@@ -1701,17 +1702,68 @@ def build_dashboard(leagues, articles, meta):
 
 # ---------------------------------------------------------------- misc output
 
-def write_sitemap_and_robots():
-    today = date.today().isoformat()
+def write_sitemap_and_robots(articles=(), initial_dates=None):
+    """sitemap.xml を書く。lastmod は、ページの中身が変わった日（pipeline/lastmod.py の記録で決める）。"""
+    paths = list(dict.fromkeys(_sitemap_paths))
+    today = related.today_jst()
+    fixed = {}
+    for a in articles:
+        d = lastmod.article_date(a, today)
+        if d:
+            fixed[f'articles/{a["slug"]}/'] = d
+    dates, stats = lastmod.resolve_with_stats(
+        SITE, paths, state_path=DATA / "lastmod.json", today=today, fixed_dates=fixed,
+        initial_dates=initial_dates, baseline_url=SITE_BASE + "lastmod.json")
+    print(lastmod.summary_line(stats))
     urls = "".join(
-        f"<url><loc>{SITE_BASE}{p}</loc><lastmod>{today}</lastmod></url>"
-        for p in _sitemap_paths)
+        f"<url><loc>{SITE_BASE}{p}</loc><lastmod>{dates[p]}</lastmod></url>"
+        for p in paths)
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + urls + "</urlset>", encoding="utf-8")
     (SITE / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\n\nSitemap: {SITE_BASE}sitemap.xml\n", encoding="utf-8")
+
+
+_A_HREF = re.compile(r"""<a\b(?:[^>"']|"[^"]*"|'[^']*')*?\shref\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+_NO_LINK = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->)", re.I | re.S)
+
+
+def check_internal_links(site=SITE, site_base=SITE_BASE):
+    """生成後の内部リンク（<a href>）の行き先がファイルとして在るかを調べ、切れているものを [warn] で全件出す。
+
+    切れていた本数を返す（終了コードは変えない）。
+    """
+    from urllib.parse import unquote, urlsplit
+    import posixpath
+    site = Path(site)
+    broken = []
+    total = 0
+    for f in sorted(site.rglob("*.html")):
+        rel_dir = posixpath.dirname(f.relative_to(site).as_posix())
+        html = _NO_LINK.sub("", f.read_text(encoding="utf-8", errors="replace"))
+        for m in _A_HREF.finditer(html):
+            href = (m.group(1) if m.group(1) is not None else m.group(2)).strip()
+            if href.startswith(site_base):
+                href = "/" + href[len(site_base):]
+            if not href or href.startswith(("#", "mailto:", "tel:", "javascript:", "//")) or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", href):
+                continue
+            path = unquote(urlsplit(href).path)
+            if not path:
+                continue
+            total += 1
+            target = posixpath.normpath(path.lstrip("/") if path.startswith("/") else posixpath.join(rel_dir, path))
+            if path.endswith("/"):
+                target = (target + "/index.html").lstrip("./") if target != "." else "index.html"
+            dest = site / target
+            if dest.is_file() or (dest.is_dir() and (dest / "index.html").is_file()):
+                continue
+            broken.append((f.relative_to(site).as_posix(), href))
+    for src, href in broken:
+        print(f"[warn] 内部リンク切れ: {src} -> {href}")
+    print(f"内部リンク検査: {total} 本中 切れ {len(broken)} 本")
+    return len(broken)
 
 
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
@@ -1976,6 +2028,7 @@ tr[id^="term-"]:target { background:var(--accent-soft); }
 
 
 def main():
+    initial_dates = lastmod.read_sitemap_dates(SITE / "sitemap.xml", SITE_BASE)
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir(parents=True)
@@ -2012,8 +2065,9 @@ def main():
     build_glossary(global_meta)
     build_contact(global_meta)
     build_dashboard(leagues, articles, global_meta)
-    write_sitemap_and_robots()
     postprocess.run(SITE, site_base=SITE_BASE)
+    write_sitemap_and_robots(articles, initial_dates)
+    check_internal_links()
     if articles:
         print(related.report(articles))
 
