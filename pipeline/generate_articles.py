@@ -200,6 +200,8 @@ def build_body(item):
         wl = f'{e["wins"]}勝{e["losses"]}敗{e["draws"]}分'
         standings_rows.append(f'| {e["rank"]} | {team_link} | {wl} | {e["points"]} |')
     standings_table = "\n".join(standings_rows)
+    standings_section = (f"## 現在の順位表\n\n{standings_table}\n\n"
+                         if lg["standings"].get("総合") else "")
 
     seen, teams = set(), []
     for m in matches:
@@ -219,11 +221,7 @@ def build_body(item):
 
 {results_table}
 
-## 現在の順位表
-
-{standings_table}
-
-## 対戦カードのチームページ
+{standings_section}## 対戦カードのチームページ
 
 {team_links}
 
@@ -282,6 +280,12 @@ def ensure_links(leagues):
     return fixed
 
 
+def load_redirects():
+    """消した記事の転送表（content/redirects.json）。転送元の slug は作り直さない。"""
+    f = ROOT / "content" / "redirects.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -295,6 +299,7 @@ def main():
 
     pending = find_pending(leagues)
     existing = {f.stem for f in CONTENT.glob("*.md")}
+    existing |= {src.strip("/").rsplit("/", 1)[-1] for src in load_redirects()}
     todo = [p for p in pending if p["slug"] not in existing]
 
     created = []

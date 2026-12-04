@@ -30,6 +30,7 @@ DATA = ROOT / "data"
 SITE = ROOT / "site"
 ASSETS = ROOT / "assets"
 CONTENT = ROOT / "content" / "articles"
+REDIRECTS_FILE = ROOT / "content" / "redirects.json"  # 消した記事 → 転送先（サイト内パス）の表
 DIAGRAMS = ASSETS / "diagrams"          # 記事内SVG図（![キャプション](diagram:slug)）
 GLOSSARY_FILE = DATA / "glossary.json"  # 用語辞典（自動説明）。無ければ機能オフ
 GLOSSARY_MAX_PER_ARTICLE = 20
@@ -115,6 +116,55 @@ def load_leagues():
     return leagues
 
 
+_EMPTY_TABLE_SECTION = re.compile(
+    r"^## [^\n]*\n\n\|[^\n]*\|[ \t]*\n\|[ \t:|-]+\|[ \t]*\n(?=\n|\Z)", re.M)
+
+
+def strip_empty_tables(body):
+    """見出しの直下が、見出し行と区切り行だけでデータ行の無い表のとき、その見出しと表を外す。"""
+    return re.sub(r"\n{3,}", "\n\n", _EMPTY_TABLE_SECTION.sub("", body))
+
+
+def load_redirects(path=None):
+    """消した記事の転送表 {"articles/<slug>/": "articles/<転送先slug>/"} を読む。無ければ空。"""
+    path = Path(path or REDIRECTS_FILE)
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def redirect_page(target_url):
+    """転送だけを行う小さなページ（noindex・canonical は転送先・meta refresh）。"""
+    u = escape(target_url, quote=True)
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ページを移動しました | ベースボールマニア</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{u}">
+<meta http-equiv="refresh" content="0; url={u}">
+</head>
+<body>
+<p><a href="{u}">移動先のページへ</a></p>
+</body>
+</html>
+"""
+
+
+def write_redirects(redirects, site=None, site_base=None):
+    """転送表の各ページを書く。sitemap・記事一覧には載せない。書いたパスの一覧を返す。"""
+    site = Path(site or SITE)
+    site_base = site_base or SITE_BASE
+    done = []
+    for src, dst in redirects.items():
+        out = site / src.strip("/") / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(redirect_page(site_base + dst.lstrip("/")), encoding="utf-8")
+        done.append(src)
+    return done
+
+
 def load_articles():
     if not CONTENT.exists():
         return []
@@ -122,7 +172,7 @@ def load_articles():
     for f in sorted(CONTENT.glob("*.md")):
         raw = f.read_text(encoding="utf-8")
         _, fm, body = raw.split("---", 2)
-        a = {"slug": f.stem, "body": body.strip()}
+        a = {"slug": f.stem, "body": strip_empty_tables(body.strip())}
         for line in fm.strip().splitlines():
             k, _, v = line.partition(":")
             a[k.strip()] = v.strip()
@@ -2066,6 +2116,7 @@ def main():
     build_contact(global_meta)
     build_dashboard(leagues, articles, global_meta)
     postprocess.run(SITE, site_base=SITE_BASE)
+    write_redirects(load_redirects())
     write_sitemap_and_robots(articles, initial_dates)
     check_internal_links()
     if articles:
