@@ -11,26 +11,28 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://baseballmania.jp/tohto4-2026-aki/teams/">
 <meta property="og:site_name" content="ベースボールマニア">
+<meta property="og:image" content="https://baseballmania.jp/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://baseballmania.jp/tohto4-2026-aki/teams/">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KZF979BFLV"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KZF979BFLV');</script>
 <link rel="stylesheet" href="../../style.css">
 </head>
-<body>
+<body data-page-type="teams">
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="../../index.html"><span class="brand-tick"></span>ベースボールマニア<span class="brand-sub">JAPAN COLLEGE BASEBALL</span></a>
-    <nav class="global-nav"><a href="../../index.html">トップ</a><a href="../../contact/index.html">お問い合わせ</a></nav>
+    <a class="brand" href="../../"><span class="brand-tick"></span>ベースボールマニア<span class="brand-sub">JAPAN COLLEGE BASEBALL</span></a>
+    <nav class="global-nav"><a href="../../">トップ</a><a href="../../contact/">お問い合わせ</a></nav>
   </div>
 </header>
-<div class="league-nav"><div class="league-nav-inner"><span class="league-name">東都大学野球4部 2026年秋季リーグ戦</span><a href="../index.html">リーグトップ</a><a href="../schedule/index.html">日程・結果</a><a href="../standings/index.html">順位表</a><a href="../teams/index.html">チーム</a><span class="season-switch">シーズン: <a href="../../tohto4-2026-haru/index.html">春季</a> / <span class="season-current">秋季</span></span></div></div>
+<div class="league-nav"><div class="league-nav-inner"><span class="league-name">東都大学野球4部 2026年秋季リーグ戦</span><a href="../">リーグトップ</a><a href="../schedule/">日程・結果</a><a href="../standings/">順位表</a><a href="../teams/">チーム</a><span class="season-switch">シーズン: <a href="../../tohto4-2026-haru/">春季</a> / <span class="season-current">秋季</span></span></div></div>
 <main>
-<h1>チーム一覧</h1><p class="lead">東都大学野球4部 2026年秋季リーグ戦</p><ul class="team-list"><li><a href="../clubs/hitotsubashi/index.html">一橋大学</a></li><li><a href="../clubs/science-tokyo/index.html">東京科学大学</a></li><li><a href="../clubs/shibaura/index.html">芝浦工業大学</a></li><li><a href="../clubs/tokyo-city/index.html">東京都市大学</a></li></ul>
+<h1>チーム一覧</h1><p class="lead">東都大学野球4部 2026年秋季リーグ戦</p><ul class="team-list"><li><a href="../clubs/hitotsubashi/">一橋大学</a></li><li><a href="../clubs/science-tokyo/">東京科学大学</a></li><li><a href="../clubs/shibaura/">芝浦工業大学</a></li><li><a href="../clubs/tokyo-city/">東京都市大学</a></li></ul>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
     <p class="footer-brand">ベースボールマニア</p>
-    <nav class="footer-nav"><a href="../../index.html">トップ</a><a href="../../contact/index.html">お問い合わせ</a></nav>
+    <nav class="footer-nav"><a href="../../">トップ</a><a href="../../contact/">お問い合わせ</a></nav>
     <p>試合データ出典: <a href="http://www.tohto-bbl.com/gameinfo/schedule.php?YEAR=2026&amp;SEASONID=02&amp;LEAGUEID=04">東都大学野球連盟</a>
     （情報更新日: 2026-12-02）</p>
     <p>ベースボールマニアは大学野球の情報メディアです。掲載の日程・結果・順位表は各連盟公式サイトの発表に基づいています。最新の確定情報は各連盟公式サイトをご確認ください。</p>
@@ -60,12 +62,25 @@
         if (entry.isIntersecting && !seen.has(entry.target)) {
           seen.add(entry.target);
           var el = entry.target;
-          window.gtag && gtag('event', 'cta_view', { cta: el.dataset.cta, position: el.dataset.position || el.dataset.ctaLocation });
+          window.gtag && gtag('event', 'cta_view', { cta: el.dataset.cta, position: el.dataset.position || el.dataset.ctaLocation, page_type: document.body.dataset.pageType });
         }
       });
     }, { threshold: 0.5 });
     document.querySelectorAll('[data-cta]').forEach(function (el) { observer.observe(el); });
   }
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-position]') : null;
+    if (!a || a.hasAttribute('onclick')) { return; }
+    window.gtag && gtag('event', 'nav_click', {
+      position: a.dataset.position,
+      page_type: document.body.dataset.pageType,
+      link_url: a.getAttribute('href')
+    });
+  }, true);
 })();
 </script>
 </body>
