@@ -263,7 +263,8 @@ def ensure_links(leagues):
     ids = {lg["code"]: {m["id"] for m in lg["matches"]} for lg in leagues}
     fixed = []
     for f in sorted(CONTENT.glob("review-*.md")):
-        raw = f.read_text(encoding="utf-8", newline="")
+        with f.open(encoding="utf-8", newline="") as fh:
+            raw = fh.read()
         n = 0
 
         def sub(m):
