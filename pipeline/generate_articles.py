@@ -18,8 +18,11 @@ content/articles/ に生成する。slugは決定的（review-<リーグcode>-<�
 frontmatterは generate_site.py の load_articles() が読める平文形式。
 """
 import json
+import re
 from datetime import date
 from pathlib import Path
+
+import related
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -35,6 +38,7 @@ LEAGUE_ORDER = [
 
 MAX_PER_RUN = 2          # 1回の実行で生成する記事数の上限（過去分消化のペース制御）
 CLUSTER_GAP_DAYS = 2      # この日数以内の間隔で連続する試合日は同じ「節」クラスタとみなす
+SETTLE_DAYS = 2           # 節の最後の試合日からこの日数がたってから記事を作る（後から試合が増える・動くのを待つ）
 WEEKDAYS_JP = ["月", "火", "水", "木", "金", "土", "日"]
 
 
@@ -78,8 +82,16 @@ def score_diff(m):
     return abs(m["home_score"] - m["away_score"])
 
 
+def is_scoreless(m):
+    """0-0 の試合済み（順延・未入力の途中表示の可能性があるため、結果の文には使わない）。"""
+    return m["home_score"] == 0 and m["away_score"] == 0
+
+
 def notable_sentence(matches):
-    """その節で最も注目すべきスコア（接戦 or 最大点差）に触れる1文を作る。"""
+    """その節で最も注目すべきスコア（接戦 or 最大点差）に触れる1文を作る。0-0 の試合は使わない。"""
+    matches = [m for m in matches if not is_scoreless(m)]
+    if not matches:
+        return ""
     draws = [m for m in matches if m["home_score"] == m["away_score"]]
     if draws:
         m = draws[0]
@@ -127,8 +139,12 @@ def cluster_dates(dates):
     return clusters
 
 
-def find_pending(leagues):
-    """(代表日, リーグ, 節内の試合)のリストを代表日昇順で返す。"""
+def find_pending(leagues, today=None):
+    """(代表日, リーグ, 節内の試合)のリストを代表日昇順で返す。
+
+    節の最後の試合日から SETTLE_DAYS 日たっていない節、0-0 の試合だけの節は含めない。
+    """
+    today = related.today_jst(today)
     pending = []
     for lg in leagues:
         played = [m for m in lg["matches"] if m["status"] == "played" and m["date"]]
@@ -139,6 +155,10 @@ def find_pending(leagues):
             iso_set = {d.isoformat() for d in cluster}
             cluster_matches = [m for m in played if m["date"] in iso_set]
             cluster_matches.sort(key=lambda m: (m["date"], m["time"]))
+            if (today - cluster[-1]).days < SETTLE_DAYS:
+                continue
+            if all(is_scoreless(m) for m in cluster_matches):
+                continue
             rep = cluster[0]
             slug = f'review-{lg["code"]}-{rep.strftime("%Y%m%d")}'
             pending.append({
@@ -233,6 +253,34 @@ def build_article(item):
     return frontmatter + body
 
 
+# ---------------------------------------------------------------- existing articles
+
+_MATCH_LINK = re.compile(r"\[([^\]]*)\]\(\.\./\.\./([A-Za-z0-9-]+)/matches/([^/)]+)/(?:index\.html)?\)")
+
+
+def ensure_links(leagues):
+    """既存のレビュー記事の表で、試合idが今のデータに無い行のリンクを外して文字だけにする（本文の文章は変えない）。"""
+    ids = {lg["code"]: {m["id"] for m in lg["matches"]} for lg in leagues}
+    fixed = []
+    for f in sorted(CONTENT.glob("review-*.md")):
+        raw = f.read_text(encoding="utf-8", newline="")
+        n = 0
+
+        def sub(m):
+            nonlocal n
+            code, mid = m.group(2), m.group(3)
+            if code in ids and mid not in ids[code]:
+                n += 1
+                return m.group(1)
+            return m.group(0)
+
+        new = _MATCH_LINK.sub(sub, raw)
+        if n:
+            f.write_text(new, encoding="utf-8", newline="")
+            fixed.append((f.stem, n))
+    return fixed
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -240,6 +288,9 @@ def main():
     leagues = load_leagues()
     if not leagues:
         raise SystemExit("リーグデータがありません（pipeline/fetch_all.pyを先に実行）")
+
+    for slug, n in ensure_links(leagues):
+        print(f"[warn] {slug}: 今のデータに無い試合へのリンク {n} 本を文字にしました")
 
     pending = find_pending(leagues)
     existing = {f.stem for f in CONTENT.glob("*.md")}
