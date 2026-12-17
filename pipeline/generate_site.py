@@ -865,18 +865,43 @@ def shukatsu_cta_band(position="shukatsu_cta_band"):
             + _gtag_onclick("cv_shukatsu_click", position) + f'>{SHUKATSU_BAND_LABEL} →</a></section>')
 
 
-SHUKATSU_BANNER_URL = "https://shukatsu.tunakare.jp/register?utm_source=baseballmania&utm_medium=banner&utm_campaign=shukatsu_banner"
-SHUKATSU_BANNER_ALT = "PR ツナカレ就活　体育会・部活・学生団体の学生へ　部活も、就活も、あきらめない。45分・オンライン・日時を選んで予約　無料で就活相談する"
+SHUKATSU_BANNER_URL_TMPL = "https://shukatsu.tunakare.jp/register?utm_source=baseballmania&utm_medium=banner&utm_campaign=shukatsu_banner_{kind}"
+SHUKATSU_BANNER_ALT = {
+    "player": "PR ツナカレ就活　野球部の学生へ　部活も、就活も、あきらめない。　45分・オンライン・日時を選んで予約　無料で就活相談する",
+    "career": "PR ツナカレ就活　就活が気になりはじめた大学生へ　ガクチカも自己PRも、無料で相談。　45分・オンライン・日時を選んで予約　無料で就活相談する",
+    "manage": "PR ツナカレ就活　主務・幹部・マネージャーの学生へ　運営した経験を、ガクチカに。　45分・オンライン・日時を選んで予約　無料で就活相談する",
+    "general": "PR ツナカレ就活　野球が好きな大学生へ　部活に入っていなくても大丈夫。　45分・オンライン・日時を選んで予約　無料で就活相談する",
+}
+
+BANNER_CAREER_WORDS = ("就活", "キャリア", "引退")
+BANNER_MANAGE_WORDS = ("運営", "資金調達", "マネージャー", "マネジメント", "スタッフ", "新歓")
+BANNER_PLAYER_WORDS = ("技術", "怪我", "ポジション", "トレーニング", "栄養", "道具", "用具", "練習", "戦術",
+                       "コンディショ", "生活", "メンタル", "基礎スキル", "分析", "部員向け", "体調", "安全",
+                       "入部準備", "学生生活", "部活ライフ", "遠征", "合宿")
 
 
-def shukatsu_banner(rel):
-    """記事末尾の就活相談の画像バナー（PR）。rel はそのページから見たサイトの根元への相対パス。
+def banner_kind(category):
+    """記事のカテゴリから、記事の終わりに出す就活相談バナーの種類を決める（設計書7章）。
+    上から順に見て、どれにも当たらなければ general（結果・記録・観戦・ルール・進路など）。"""
+    c = category or ""
+    if any(w in c for w in BANNER_CAREER_WORDS):
+        return "career"
+    if any(w in c for w in BANNER_MANAGE_WORDS):
+        return "manage"
+    if any(w in c for w in BANNER_PLAYER_WORDS):
+        return "player"
+    return "general"
+
+
+def shukatsu_banner(rel, kind):
+    """記事末尾の就活相談の画像バナー（PR）。rel はそのページから見たサイトの根元への相対パス。kind は banner_kind() の値。
     チームページの帯は shukatsu_cta_band("shukatsu_cta_band_team") のまま。"""
-    return ('<aside class="shukatsu-banner" data-cta="cv_shukatsu_click" data-position="shukatsu_banner" aria-label="PR 就活相談のご案内">'
-            f'<a href="{escape(SHUKATSU_BANNER_URL)}" rel="noopener" '
-            + _gtag_onclick("cv_shukatsu_click", "shukatsu_banner") + '>'
-            f'<picture><source media="(max-width: 600px)" srcset="{rel}assets/shukatsu-banner-sp.webp" width="1080" height="720">'
-            f'<img src="{rel}assets/shukatsu-banner-pc.webp" width="1440" height="360" alt="{escape(SHUKATSU_BANNER_ALT)}" loading="lazy" decoding="async">'
+    pos = f"shukatsu_banner_{kind}"
+    return (f'<aside class="shukatsu-banner" data-cta="cv_shukatsu_click" data-position="{pos}" aria-label="PR 就活相談のご案内">'
+            f'<a href="{escape(SHUKATSU_BANNER_URL_TMPL.format(kind=kind))}" rel="noopener" '
+            + _gtag_onclick("cv_shukatsu_click", pos) + '>'
+            f'<picture><source media="(max-width: 600px)" srcset="{rel}assets/shukatsu-banner-{kind}-sp.webp" width="1080" height="720">'
+            f'<img src="{rel}assets/shukatsu-banner-{kind}-pc.webp" width="1440" height="360" alt="{escape(SHUKATSU_BANNER_ALT[kind])}" loading="lazy" decoding="async">'
             '</picture></a></aside>')
 
 
@@ -1500,7 +1525,7 @@ def build_articles(articles, meta):
         if 'class="term"' in art_html:
             body += TERM_TIP_SCRIPT
         body += cta_band(a.get("cta"), a.get("category"))
-        body += shukatsu_banner(rel)
+        body += shukatsu_banner(rel, banner_kind(a.get("category")))
         body += f'<section><h2>あわせて読む</h2><ul>{related_html}</ul></section>'
         jsonld = postprocess.article_jsonld(
             a, site_name="ベースボールマニア", site_url=SITE_BASE, canonical=f'{SITE_BASE}articles/{a["slug"]}/',
