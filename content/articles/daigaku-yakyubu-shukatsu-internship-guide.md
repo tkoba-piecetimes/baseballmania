@@ -52,7 +52,7 @@ cta: shukatsu
 - **野球部での経験を簡潔に説明できるようにする**：チームでの役割や取り組みを、初対面の社会人にも伝わる言葉にまとめておく
 - **参加後の振り返りを次につなげる**：聞いた話や感じたことをメモに残し、その後の企業選び・面接対策に反映させる
 
-自己PRの整理の仕方については[野球部員の就活術｜体育会経験を強みに変える自己PR完全ガイド](https://baseballmania.jp/articles/daigaku-yakyubu-shukatsu-jikopr-guide/)、就活全体のスケジュール感については[野球部員の就活はいつから？秋季リーグ・引退時期と就活スケジュールの両立ガイド](https://baseballmania.jp/articles/daigaku-yakyubu-shukatsu-schedule-guide/)もあわせて参考にしてください。
+自己PRの整理の仕方については[野球部員の就活術｜体育会経験を強みに変える自己PR完全ガイド](https://baseballmania.jp/articles/daigaku-yakyubu-shukatsu-jikopr-guide/)、就活全体のスケジュール感については[野球部員の就活はいつから？秋季リーグ・引退時期と就活スケジュールの両立ガイド](https://baseballmania.jp/articles/daigaku-yakyubu-shukatsu-schedule-guide/)もあわせて参考にしてください。インターンや選考を経て内定が出たあとの動き方は、[野球部員の就活で内定後にやるべきこと](https://baseballmania.jp/articles/daigaku-yakyubu-shukatsu-naiteigo-guide/)で確認できます。<!-- index-lane-link -->
 
 ## まとめ
 
