@@ -140,6 +140,12 @@ table.detail td { white-space:normal; }
 .shukatsu-cta-band { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.2rem;
   background:var(--navy); border-radius:12px; padding:1.1rem 1.3rem; margin-top:1.6rem; }
 .shukatsu-cta-band-text { margin:0; font-size:.85rem; flex:1 1 220px; color:#fff; }
+.shukatsu-banner{max-width:720px;margin:1.6rem auto 0}
+.shukatsu-banner a{display:block;border-radius:8px}
+.shukatsu-banner a:focus-visible{outline:3px solid #0a7f4f;outline-offset:3px}
+.shukatsu-banner img{display:block;width:100%;height:auto;border-radius:8px}
+.shukatsu-banner a:hover img{opacity:.92}
+@media (max-width:600px){.shukatsu-banner{max-width:none}}
 .pr-tag-light { background:var(--accent); color:var(--navy); }
 .data-cta-band { padding:.8rem 1.1rem; margin:1.4rem 0 0; }
 .data-cta-band .cta { max-width:100%; }
