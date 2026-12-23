@@ -106,6 +106,8 @@ cta: sponsor
 - 試合を見られる方法を知りたい人: [テレビ・ネットで見る方法](https://baseballmania.jp/articles/daigaku-yakyu-chukei-haishin-guide/)
 - 現地観戦したい人: [神宮球場の観戦ガイド](https://baseballmania.jp/articles/jingu-kyujo-daigaku-yakyu-kansen-guide/)
 
+歴史ある東京六大学の現在の戦いぶりは、[東京六大学野球 2026年秋季リーグ戦 10月17日週の結果まとめ](https://baseballmania.jp/articles/review-rikudai-2026-aki-20261017/)のような週ごとの結果記事で追うことができます。<!-- index-lane-link -->
+
 ## まとめ
 
 東京六大学野球は、1903年の早慶戦に始まり、1914年の三大学連盟、1925年の六大学成立、戦時中の解散、1946年のリーグ戦復活を経て、2025年に結成100周年を迎えました。加盟年など資料によって表現が異なる点もあるため、正確な数字が必要な場面では、連盟や各大学の公式な資料に当たってください。

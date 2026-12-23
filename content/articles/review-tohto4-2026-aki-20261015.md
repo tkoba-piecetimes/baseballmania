@@ -18,6 +18,8 @@ cta: sponsor
 | 順位 | チーム | 勝敗 | 勝点 |
 | --- | --- | --- | --- |
 
+4部のその後の試合結果は、[東都大学野球4部 2026年秋季リーグ戦 10月31日週の結果まとめ](https://baseballmania.jp/articles/review-tohto4-2026-aki-20261031/)で振り返れます。<!-- index-lane-link -->
+
 ## 対戦カードのチームページ
 
 - [一橋大のページ](../../tohto4-2026-aki/clubs/hitotsubashi/index.html)

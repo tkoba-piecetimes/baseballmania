@@ -130,6 +130,8 @@ cta: sponsor
 
 使い方としては、まず[順位表](https://baseballmania.jp/rikudai-2026-aki/standings/)で勝ち点と勝率を確認し、気になる数字があれば[日程・結果](https://baseballmania.jp/rikudai-2026-aki/schedule/)でカードごとの勝敗に戻ります。そのうえで[明大](https://baseballmania.jp/rikudai-2026-aki/clubs/meiji/)や[早大](https://baseballmania.jp/rikudai-2026-aki/clubs/waseda/)のチームページを開くと、1校の戦い方を追えます。選手単位で見たいときは[個人成績](https://baseballmania.jp/rikudai-2026-aki/players/)も役立ちます。次の試合の日程の探し方は[六大学の日程の見方](https://baseballmania.jp/articles/rikudai-yakyu-nittei-guide/)にまとめています。
 
+秋季リーグ戦の終盤に近い週の試合結果と順位の動きは、[東京六大学野球 2026年秋季リーグ戦 10月31日週の結果まとめ](https://baseballmania.jp/articles/review-rikudai-2026-aki-20261031/)で確認できます。<!-- index-lane-link -->
+
 ## まとめ
 
 東京六大学野球の順位は、勝ち点を先に、勝率を次に見ると読み解けます。2026年秋季は、明大が勝ち点4で首位となり、慶大・法大・早大が勝ち点3・勝率.583で同率2位に並びました。法大の1分は勝率の分母に入っていないと読み取れます。優勝は、最終週の早慶戦で早大が連勝したことで、明大に確定しました。

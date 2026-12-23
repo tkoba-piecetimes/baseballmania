@@ -25,6 +25,8 @@ cta: sponsor
 | 5 | [学習大](../../tohto3-2026-aki/clubs/gakushuin/index.html) | 3勝6敗0分 | 0 |
 | 6 | [成蹊大](../../tohto3-2026-aki/clubs/seikei/index.html) | 2勝7敗0分 | 0 |
 
+3部の翌週の試合結果と順位は、[東都大学野球3部 2026年秋季リーグ戦 10月17日週の結果まとめ](https://baseballmania.jp/articles/review-tohto3-2026-aki-20261017/)で確認できます。<!-- index-lane-link -->
+
 ## 対戦カードのチームページ
 
 - [上智大のページ](../../tohto3-2026-aki/clubs/sophia/index.html)

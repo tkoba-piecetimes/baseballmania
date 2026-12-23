@@ -86,6 +86,8 @@ cta: sponsor
 
 別のポジションに移ると、中継プレーやカバーリングの約束事が変わります。[大学野球の戦術用語・サイン用語](https://baseballmania.jp/articles/daigaku-yakyu-senjutsu-yogo-guide/)も事前に確認しておくと、チームの連携にスムーズに入りやすくなります。
 
+守備位置が変わると送球の距離と体の使い方も変わるため、悪送球を減らすための[野球の送球フォーム改善](https://baseballmania.jp/articles/daigaku-yakyu-soukyu-form-kaizen-guide/)の考え方もあわせて確認しておくと安心です。<!-- index-lane-link -->
+
 ## 成績表に出ない部分をどう見るか
 
 当サイトでは、東京六大学野球などの打撃成績を[六大学の個人成績ページ](https://baseballmania.jp/rikudai-2026-aki/players/)で、順位を[六大学の順位表](https://baseballmania.jp/rikudai-2026-aki/standings/)や[東都1部の順位表](https://baseballmania.jp/tohto1-2026-aki/standings/)で公開しています。個人成績は打率・本塁打・打点などの数字で確認できますが、守備位置の変更は成績表には直接表れません。チームごとのメンバーや起用の傾向を知りたい場合は、各チームのページ（例：[早稲田大学のチームページ](https://baseballmania.jp/rikudai-2026-aki/clubs/waseda/)）や、試合結果のまとめ記事とあわせて見るとよいでしょう。

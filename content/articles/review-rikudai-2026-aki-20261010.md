@@ -25,6 +25,8 @@ cta: sponsor
 | 5 | [立大](../../rikudai-2026-aki/clubs/rikkyo/index.html) | 1勝4敗1分 | 0 |
 | 6 | [東大](../../rikudai-2026-aki/clubs/todai/index.html) | 0勝7敗0分 | 0 |
 
+この週から3週後の試合結果と順位の動きは、[東京六大学野球 2026年秋季リーグ戦 10月31日週の結果まとめ](https://baseballmania.jp/articles/review-rikudai-2026-aki-20261031/)で確認できます。<!-- index-lane-link -->
+
 ## 対戦カードのチームページ
 
 - [明大のページ](../../rikudai-2026-aki/clubs/meiji/index.html)

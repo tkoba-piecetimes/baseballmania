@@ -137,6 +137,8 @@ level: 入門
 
 あわせて読む: 大学野球の部制度そのものについては[東京六大学野球・東都大学野球の仕組み解説](https://baseballmania.jp/articles/daigaku-yakyu-league-shikumi-guide/)、東都のシーズン日程については[東都大学野球の日程の見方](https://baseballmania.jp/articles/tohto-daigaku-yakyu-nittei-guide/)、各部の顔ぶれについては[大学野球の強豪はどこか](https://baseballmania.jp/articles/daigaku-yakyu-kyogo-guide/)もあわせてご覧ください。
 
+入れ替え戦に関わる3部の優勝争いや最下位争いの動きは、[東都大学野球3部 2026年秋季リーグ戦 10月17日週の結果まとめ](https://baseballmania.jp/articles/review-tohto3-2026-aki-20261017/)で追えます。<!-- index-lane-link -->
+
 ## まとめ
 
 東都大学野球連盟の入れ替え戦は、上位部の最下位校と下位部の優勝校が2戦先勝方式で対戦し、勝った側が上位部に所属する仕組みです。1部から4部まで3つの入れ替え戦が同時に行われ、直近3シーズン・9カードのうち5カードで実際に部の入れ替えが起きています。また、9カードすべてが第3戦までもつれる接戦となっており、上位部の最下位校が安泰とは言えない結果が続いています。
