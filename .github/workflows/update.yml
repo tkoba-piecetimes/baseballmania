@@ -33,7 +33,10 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install pykakasi
+      # 取り込みは失敗しても前回の内容で生成・公開まで進め、最後の手順でジョブを失敗にする
       - name: Fetch baseball data（東京六大学・東都・東京新・中国・阪神）
+        id: fetch
+        continue-on-error: true
         run: python pipeline/fetch_all.py
       - name: Generate articles (節レビュー自動生成)
         run: python pipeline/generate_articles.py
@@ -113,3 +116,8 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: ${{ steps.artifact.outputs.name }}
+      - name: Fail the job if a fetch failed
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "取り込みに失敗しました（サイトは公開済み。失敗した分は前回の内容）。Fetch baseball data のログを確認してください。"
+          exit 1

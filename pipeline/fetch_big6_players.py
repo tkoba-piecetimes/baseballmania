@@ -104,13 +104,23 @@ def fetch_ranking(season_id: str, season_label: str, kind: str, season_year: int
     return parse_ranking(html, kind)
 
 
-def main() -> None:
+def main() -> list[str]:
+    failures: list[str] = []
     ok = 0
     for season_code, season_id, season_label in SEASONS:
         batting = fetch_ranking(season_id, season_label, "batting", SEASON_YEAR)
         pitching = fetch_ranking(season_id, season_label, "pitching", SEASON_YEAR)
         code = f"rikudai-{SEASON_YEAR}-{season_code}"
         out_dir = DATA_DIR / code
+        # 打撃か投手が前回の半分未満（0件を含む）なら前回を残す
+        path = out_dir / "players.json"
+        old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        shrunk = [f"{label}が{len(old.get(key, []))}件から{len(new)}件に減りました"
+                  for key, label, new in (("batting", "打撃", batting), ("pitching", "投手", pitching))
+                  if len(new) * 2 < len(old.get(key, []))]
+        if shrunk:
+            failures.append(f"{code} 個人成績: " + "・".join(shrunk))
+            continue
         if not batting and not pitching:
             print(f"[info] {code}: 個人成績データなし（未公開、規定打席・投球回未到達など）",
                   file=sys.stderr)
@@ -125,6 +135,7 @@ def main() -> None:
         print(f"{code}: 個人成績 打撃{len(batting)}件 投手{len(pitching)}件")
         ok += 1
     print(f"done: {ok}/{len(SEASONS)} seasons (東京六大学 個人成績)")
+    return failures
 
 
 if __name__ == "__main__":

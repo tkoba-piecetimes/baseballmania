@@ -33,7 +33,7 @@ import time
 from datetime import date, datetime
 from pathlib import Path
 
-from common import fetch, to_int, normalize_pct
+from common import fetch, to_int, normalize_pct, shrink_reason
 from team_slugs import slug_for
 
 BASE = "https://hanshin-bbl.com"
@@ -213,7 +213,8 @@ def fetch_division(season_label: str, season_key: str, sheet_no: str, div_label:
     return {"matches": matches, "standings": {"総合": standings}, "teams": teams, "url": url}
 
 
-def main() -> None:
+def main() -> list[str]:
+    failures: list[str] = []
     total = len(SEASONS) * len(DIVISIONS)
     ok = 0
     for season_code, season_label, season_key in SEASONS:
@@ -222,6 +223,9 @@ def main() -> None:
         if not base_href:
             print(f"[warn] 阪神 {season_label}: 順位表フレームセットURLが見つからず全部スキップ",
                   file=sys.stderr)
+            failures += [f"hanshin{c}-{SEASON_YEAR}-{season_code}: 順位表のリンクが見つからない"
+                         for c in SHEET_TO_CODE.values()
+                         if (DATA_DIR / f"hanshin{c}-{SEASON_YEAR}-{season_code}" / "matches.json").exists()]
             continue
         for sheet_no, div_label in DIVISIONS:
             div_code = SHEET_TO_CODE[sheet_no]
@@ -229,8 +233,14 @@ def main() -> None:
             result = fetch_division(season_label, season_key, sheet_no, div_label, base_href)
             time.sleep(1.5)  # 連盟サイトへの負荷軽減（common.fetchの待機に追加）
             if result is None:
+                if (DATA_DIR / code / "matches.json").exists():
+                    failures.append(f"{code}: 取得できないか0件")
                 continue
             out_dir = DATA_DIR / code
+            reason = shrink_reason(out_dir, result)
+            if reason:
+                failures.append(f"{code}: {reason}")
+                continue
             out_dir.mkdir(parents=True, exist_ok=True)
             played = sum(1 for m in result["matches"] if m["status"] == "played")
             meta = {
@@ -258,6 +268,7 @@ def main() -> None:
                   f"チーム{len(result['teams'])}")
             ok += 1
     print(f"done: {ok}/{total} divisions (阪神大学)")
+    return failures
 
 
 if __name__ == "__main__":

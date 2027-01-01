@@ -5,6 +5,8 @@
 順位表は自前集計せず、各連盟公式サイトが計算済みの順位表をそのまま取得する
 （ラグビー版のcompute_standingsに相当するロジックはここには存在しない）。
 """
+import json
+import os
 import re
 import sys
 import time
@@ -36,6 +38,36 @@ def fetch(url: str, retries: int = 2, encoding: str = "utf-8") -> str:
         finally:
             time.sleep(1)
     raise last_err
+
+
+def report_failure(title: str, message: str) -> None:
+    """取り込みの失敗を標準エラー・Actions の注意・ジョブの要約に出す。"""
+    msg = " ".join(message.split())
+    print(f"[warn] {msg}", file=sys.stderr)
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::error title={title}::" + msg.replace("%", "%25"))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(f"### {title}\n\n{msg}\n")
+
+
+def shrink_reason(out_dir, result: dict) -> str | None:
+    """試合・順位表・結果のどれかが前回の半分未満なら理由を返す。
+    前回が無ければ比べない（リーグコードに年度が入るので、新年度は前回なし）。"""
+    def read(name, default):
+        path = out_dir / name
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+    old = read("matches.json", [])
+    rows = lambda s: sum(len(v) for v in s.values())
+    scored = lambda ms: sum(1 for m in ms if m.get("home_score") is not None)
+    for label, before, after in (("試合", len(old), len(result["matches"])),
+                                 ("順位表", rows(read("standings.json", {})), rows(result["standings"])),
+                                 ("結果", scored(old), scored(result["matches"]))):
+        if after * 2 < before:
+            return f"{label}が{before}件から{after}件に減りました"
+    return None
 
 
 def strip_tags(s: str) -> str:

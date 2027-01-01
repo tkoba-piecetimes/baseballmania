@@ -22,7 +22,7 @@ import time
 from datetime import date, datetime
 from pathlib import Path
 
-from common import fetch, strip_tags, to_int, normalize_pct
+from common import fetch, strip_tags, to_int, normalize_pct, shrink_reason
 from team_slugs import slug_for, abbr_for_full
 
 BASE = "https://new-tokyo-bbl.com"
@@ -157,7 +157,8 @@ def fetch_division(sid: str, season_label: str, category: str, div_label: str, s
     return {"matches": matches, "standings": {"総合": standings}, "teams": teams, "url": url}
 
 
-def main() -> None:
+def main() -> list[str]:
+    failures: list[str] = []
     total = len(SEASONS) * len(DIVISIONS)
     ok = 0
     for season_code, season_label in SEASONS:
@@ -168,10 +169,16 @@ def main() -> None:
         for category, div_label in DIVISIONS:
             result = fetch_division(sid, season_label, category, div_label, SEASON_YEAR)
             time.sleep(1.5)  # 連盟サイトへの負荷軽減（common.fetchの待機に追加）
-            if result is None:
-                continue
             code = f"shintokyo{category}-{SEASON_YEAR}-{season_code}"
+            if result is None:
+                if (DATA_DIR / code / "matches.json").exists():
+                    failures.append(f"{code}: 取得できないか0件")
+                continue
             out_dir = DATA_DIR / code
+            reason = shrink_reason(out_dir, result)
+            if reason:
+                failures.append(f"{code}: {reason}")
+                continue
             out_dir.mkdir(parents=True, exist_ok=True)
             played = sum(1 for m in result["matches"] if m["status"] == "played")
             meta = {
@@ -199,6 +206,7 @@ def main() -> None:
                   f"チーム{len(result['teams'])}")
             ok += 1
     print(f"done: {ok}/{total} divisions (東京新大学)")
+    return failures
 
 
 if __name__ == "__main__":
