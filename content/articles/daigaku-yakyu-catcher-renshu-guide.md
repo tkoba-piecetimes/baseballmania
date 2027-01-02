@@ -148,6 +148,8 @@ cta: sponsor
 
 全体のトレーニングや回復の考え方は、[オフシーズンの筋トレメニュー](https://baseballmania.jp/articles/daigaku-yakyu-offseason-kintore-menu-guide/)や[回復・睡眠のガイド](https://baseballmania.jp/articles/daigaku-yakyu-recovery-suimin-guide/)も参考にしてください。
 
+捕手用を含めたポジション別のグラブの違いと連盟の用具規則は、[大学野球のグラブの選び方](https://baseballmania.jp/articles/daigaku-yakyu-glove-erabikata-guide/)で整理しています。<!-- index-lane-link -->
+
 ## まとめ
 
 - 捕手の技術は、キャッチング・ブロッキング・スローイング・インサイドワークの4つに分けて考えると整理しやすい

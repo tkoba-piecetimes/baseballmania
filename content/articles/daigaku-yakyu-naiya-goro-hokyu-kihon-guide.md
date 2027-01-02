@@ -155,6 +155,8 @@ NPBのコラム（2022年3月18日掲載、NPB公式記録員・伊藤亮さん�
 
 内野の守備位置ごとの役割や適性については、[守備位置の適性と選び方の記事](https://baseballmania.jp/articles/daigaku-yakyu-shubi-ichi-tekisei-erabikata-guide/)で整理しています。また、外野から内野へ、あるいは内野の中で守備位置が変わる場合の考え方は、[コンバートの記事](https://baseballmania.jp/articles/daigaku-yakyu-convert-naiya-gaiya-guide/)も参考になります。
 
+ゴロ処理やダブルプレーで培った判断力や連携力が社会に出てからどう活きるかは、[内野手経験を転職の自己PRに変える方法](https://baseballmania.jp/articles/daigaku-yakyubu-naiyashu-tenshoku-career-guide/)で紹介しています。<!-- index-lane-link -->
+
 ## まとめ
 
 - ゴロ捕球は「構え・入り方・捕球・送球」の4つの局面に分けると、つまずきの原因を切り分けやすい

@@ -55,6 +55,8 @@ cta: none
 
 東京六大学と東都のレベルの違いについては「[東京六大学野球と東都大学野球、レベルの違いは？](https://baseballmania.jp/articles/daigaku-yakyu-rikudai-tohto-level-chigai-guide/)」でも詳しく解説しています。また、大学野球部では授業・学業との両立も大きなテーマになるため、「[大学野球部は授業とどう両立する？](https://baseballmania.jp/articles/daigaku-yakyubu-bunburyodo-jugyo-ryoritsu-guide/)」も進路選びの参考にしてみてください。
 
+寮でも一人暮らしでも、体づくりは毎日の食事が土台になります。具体的な進め方は[野球部の食事メニューと増量の進め方](https://baseballmania.jp/articles/daigaku-yakyubu-shokuji-zoryo-guide/)で紹介しています。<!-- index-lane-link -->
+
 ## まとめ
 
 大学野球部の寮・下宿事情は大学ごとに大きく異なり、公式サイトだけでは分からない部分も多くあります。寮の有無や条件、一人暮らしをする場合の費用感は、練習参加や見学、OB・OG訪問などの機会に部員へ直接確認するのが確実です。練習環境やリーグのレベルと合わせて、卒業までの4年間をどこでどう過ごすのかという視点も持って進路を検討してみてください。

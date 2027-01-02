@@ -44,6 +44,8 @@ cta: listing
 
 部としてまとめて発注する用具のうちユニフォームについては、規定・スケジュール・コストを抑える工夫を[大学野球部のユニフォーム作成・発注の進め方](https://baseballmania.jp/articles/daigaku-yakyubu-uniform-chumon-guide/)で詳しく説明しています。<!-- index-lane-link -->
 
+個人で用意する用具のうちグラブについては、ポジション別の特徴や連盟の用具規則を[大学野球のグラブの選び方](https://baseballmania.jp/articles/daigaku-yakyu-glove-erabikata-guide/)で整理しています。<!-- index-lane-link -->
+
 ## まとめ：主務・会計がやっておきたいこと
 
 用具にかかる費用は、個人負担と部費負担が入り混じるため、全体像が見えにくくなりがちです。主務・会計としては、①個人用具・共有備品の線引きを整理する、②年間でかかる費用の目安を把握する、③中古活用やまとめ発注、協賛などコストを抑える手段を組み合わせる、という3点を意識しておくと、シーズンを通じた資金繰りの見通しが立てやすくなります。自部の所属リーグでの直近の成績や試合結果は、部の活動を説明する際の材料にもなります。[東京六大学野球の個人成績ランキング](https://baseballmania.jp/rikudai-2026-haru/players/)や[東都大学野球1部 順位表](https://baseballmania.jp/tohto1-2026-haru/standings/)もあわせてチェックしてみてください。

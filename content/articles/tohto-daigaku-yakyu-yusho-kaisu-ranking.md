@@ -129,6 +129,8 @@ cta: sponsor
 
 当サイトの2026年秋季1部の順位表では、亜細亜大が8勝2敗・勝ち点4・勝率.800で1位です。2位は中央大で、8勝5敗・勝ち点4・勝率.615でした。勝ち点は亜細亜大と中央大が同じ4でしたが、勝率で亜細亜大が上回って優勝を決めています。3位は青山学院大、4位は東洋大、5位は國學院大、6位は立正大でした。デイリースポーツは、この優勝を開幕8連勝での9季ぶり28度目の優勝と伝えています。
 
+優勝が決まるまでのシーズン中の動きは、[東都大学野球1部 2026年秋季リーグ戦 10月13日週の結果まとめ](https://baseballmania.jp/articles/review-tohto1-2026-aki-20261013/)のような週次記事でも追えます。<!-- index-lane-link -->
+
 次の季以降の優勝回数は、各季の順位表を追えば本記事と同じ方法で数え直せます。最新の順位は[東都大学野球1部 2026年秋季 順位表](https://baseballmania.jp/tohto1-2026-aki/standings/)で確認できます。チームごとの情報は[亜細亜大のチームページ](https://baseballmania.jp/tohto1-2026-aki/clubs/asia/)や[青山学院大](https://baseballmania.jp/tohto1-2026-aki/clubs/aoyamagakuin/)にまとまっています。勝ち点と勝率の関係に不慣れな場合は、[順位の見方（勝ち点と勝率）](https://baseballmania.jp/articles/tohto-daigaku-yakyu-junni-mikata-guide/)もあわせてご覧ください。
 
 ## まとめ

@@ -24,6 +24,8 @@ cta: sponsor
 | 5 | [立正大](../../tohto1-2026-aki/clubs/rissho/index.html) | 2勝4敗0分 | 0 |
 | 6 | [東洋大](../../tohto1-2026-aki/clubs/toyo/index.html) | 0勝5敗0分 | 0 |
 
+1部の翌週にあたる試合の結果と順位の動きは、[東都大学野球1部 2026年秋季リーグ戦 10月13日週の結果まとめ](https://baseballmania.jp/articles/review-tohto1-2026-aki-20261013/)で確認できます。<!-- index-lane-link -->
+
 ## 対戦カードのチームページ
 
 - [國學院大のページ](../../tohto1-2026-aki/clubs/kokugakuin/index.html)

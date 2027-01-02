@@ -24,6 +24,8 @@ cta: sponsor
 | 5 | [拓殖大](../../tohto2-2026-aki/clubs/takushoku/index.html) | 4勝5敗0分 | 1 |
 | 6 | [帝平大](../../tohto2-2026-aki/clubs/teikyo-heisei/index.html) | 2勝8敗0分 | 0 |
 
+2部の翌週にあたる試合の結果と順位の動きは、[東都大学野球2部 2026年秋季リーグ戦 10月27日週の結果まとめ](https://baseballmania.jp/articles/review-tohto2-2026-aki-20261027/)で確認できます。<!-- index-lane-link -->
+
 ## 対戦カードのチームページ
 
 - [帝平大のページ](../../tohto2-2026-aki/clubs/teikyo-heisei/index.html)
